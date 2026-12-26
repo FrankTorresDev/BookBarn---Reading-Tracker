@@ -31,3 +31,19 @@ class BookSearchResult(BookBase):
     author_names: list[str] = Field(
         default_factory=list
     )
+    
+class AuthorMetadata(BaseModel):
+    open_library_id: str
+    name: str
+
+
+class BookDetails(BookBase):
+    authors: list[AuthorMetadata] = Field(
+        default_factory=list
+    )
+
+
+class BookImport(BaseModel):
+    open_library_id: str = Field(
+        pattern=r"^OL\d+M$"
+    )
