@@ -1,4 +1,6 @@
 from typing import Annotated
+from app.dependencies import get_current_user
+from app.models.user import User
 
 from fastapi import Depends, Path
 from sqlalchemy.orm import Session
@@ -122,7 +124,7 @@ def persist_book(details: BookDetails):
     "/import",
     response_model=BookResponse
 )
-async def import_book(data: BookImport):
+async def import_book(data: BookImport, current_user: User = Depends(get_current_user)):
 
     existing_book = await run_in_threadpool(
         find_existing_book,

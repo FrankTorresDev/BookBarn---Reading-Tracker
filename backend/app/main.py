@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-from app.routers import books
+from app.routers import books, auth
 
 
 app = FastAPI(
@@ -11,7 +11,7 @@ app = FastAPI(
 
 
 app.include_router(books.router)
-
+app.include_router(auth.router)
 
 @app.get("/")
 def root():
